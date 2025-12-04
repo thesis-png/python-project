@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Weekly Report (last 7 days)</h2>
+    <canvas id="weeklyChart" width="800" height="300"></canvas>
+
+    <h3>Top Subjects</h3>
+      <ul>
+        {% for subj, secs in subject_pairs %}
+          <li>{{ subj }} — {{ secs }} seconds ({{ secs // 3600 }}h {{ (secs % 3600)//60 }}m)</li>
+        {% endfor %}
+      </ul>
+
+
+    <div style="margin-top:12px;">
+      <a href="{{ url_for('export_pdf') }}"><button>Export PDF (weekly)</button></a>
+      <a href="{{ url_for('download_csv') }}"><button>Download CSV</button></a>
+    </div>
+  </div>
+
+<script>
+  // build chart
+  const labels = {{ dates|tojson }};
+  const totals = {{ totals|tojson }};
+  new Chart(document.getElementById('weeklyChart'), {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{ label: 'Seconds', data: totals }]
+    },
+    options: { responsive: true }
+  });
+</script>
+{% endblock %}

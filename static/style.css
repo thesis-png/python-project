@@ -1,0 +1,49 @@
+
+:root{
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --text:#111;
+  --accent:#2b6cb0;
+}
+
+body { background:var(--bg); color:var(--text); font-family:Arial, sans-serif; margin:0; }
+.topbar { display:flex; justify-content:space-between; align-items:center; padding:12px 18px; background:var(--card); box-shadow:0 1px 3px rgba(0,0,0,0.06); }
+.topbar a { margin-left:12px; color:var(--accent); text-decoration:none; font-weight:600; }
+.container { max-width:1100px; margin:20px auto; padding:12px; }
+.card { background:var(--card); padding:16px; margin-bottom:18px; border-radius:8px; box-shadow:0 4px 18px rgba(0,0,0,0.04); }
+.auth-card { max-width:420px; margin:30px auto; }
+input, select { padding:8px 10px; border-radius:6px; border:1px solid #ddd; width:100%; box-sizing:border-box; }
+button { padding:8px 12px; border-radius:6px; border:none; background:var(--accent); color:white; cursor:pointer; }
+.timer-display { font-size:40px; font-weight:700; padding:12px 18px; display:inline-block; background:#fff; border-radius:8px; }
+.timer-row { display:flex; gap:20px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; }
+.controls { display:flex; flex-direction:column; gap:10px; }
+.charts-row {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;      /* allows stacking on very small screens */
+}
+
+.charts-row canvas {
+  width: 45% !important;  /* each chart takes half width */
+  max-width: 500px;
+  height: 300px !important;
+}
+
+#sessionsTable { width:100%; border-collapse:collapse; }
+#sessionsTable th, #sessionsTable td { padding:8px 10px; border-bottom:1px solid #eee; text-align:left; }
+
+/* modal */
+.modal { position:fixed; inset:0; display:none; justify-content:center; align-items:center; background:rgba(0,0,0,0.35); }
+.modal .modal-content { background:var(--card); padding:18px; border-radius:8px; width:320px; }
+
+/* themes */
+.theme-blue { --bg:#e9f2ff; --card:#ffffff; --text:#05294b; --accent:#2b6cb0; }
+.theme-red  { --bg:#ffeeee; --card:#fff; --text:#401111; --accent:#d64545; }
+.theme-green { --bg:#eafaf0; --card:#fff; --text:#08331a; --accent:#10b981; }
+.theme-brown {--bg:#f3e9e1;--card:#ffffff;--text:#4a2c1a;--accent:#8b5a2b;}
+.theme-yellow {--bg:#fffce6;--card:#ffffff;--text:#554c00;--accent:#f2c200;}
+.theme-white {--bg:#ffffff;--card:#ffffff;--text:#000000;--accent:#4a90e2;}
+
+.error { color: #b00020; margin-bottom:8px; }

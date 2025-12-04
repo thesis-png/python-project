@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card auth-card">
+    <h2>Admin Login</h2>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <form method="post" action="{{ url_for('admin_login') }}">
+      <input name="username" placeholder="Admin username" required>
+      <input name="password" type="password" placeholder="Admin password" required>
+      <div class="row"><button type="submit">Login as Admin</button></div>
+    </form>
+  </div>
+{% endblock %}

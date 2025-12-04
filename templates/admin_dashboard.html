@@ -1,0 +1,38 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Admin Dashboard</h2>
+    <div style="display:flex;gap:12px;align-items:center;">
+      <a href="{{ url_for('admin_download_all_csv') }}"><button>Download All Sessions CSV</button></a>
+      <a href="{{ url_for('admin_logout') }}"><button>Logout Admin</button></a>
+    </div>
+
+    <h3>All Users</h3>
+    <table>
+      <thead><tr><th>Id</th><th>Username</th></tr></thead>
+      <tbody>
+        {% for u in users %}
+          <tr><td>{{ u['id'] }}</td><td>{{ u['username'] }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h3>All Sessions</h3>
+    <table>
+      <thead><tr><th>Id</th><th>User</th><th>Subject</th><th>Duration</th><th>Topics</th><th>Date</th></tr></thead>
+      <tbody>
+        {% for s in sessions %}
+          <tr>
+            <td>{{ s['id'] }}</td>
+            <td>{{ s['username'] }}</td>
+            <td>{{ s['subject'] }}</td>
+            <td>{{ s['duration'] }}</td>
+            <td>{{ s['topics'] }}</td>
+            <td>{{ s['date'] }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

@@ -1,0 +1,16 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <div class="card auth-card">
+    <h2>Register</h2>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <form method="post" action="{{ url_for('register') }}">
+      <input name="username" placeholder="Choose username" required>
+      <input name="password" type="password" placeholder="Choose password" required>
+      <div class="row">
+        <button type="submit">Register</button>
+      </div>
+    </form>
+    <p>Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+  </div>
+{% endblock %}

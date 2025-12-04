@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Live Study Timer</h2>
+
+    <div class="timer-row">
+      <div>
+        <div id="timer-display" class="timer-display">00:00:00</div>
+        <input id="topics" placeholder="Topics covered (optional)">
+      </div>
+
+      <div class="controls">
+        <button id="btn-start">Start</button>
+        <button id="btn-pause">Pause</button>
+        <button id="btn-resume">Resume</button>
+        <button id="btn-stop">Stop</button>
+
+        <div style="margin-top:12px;">
+          <label>Theme:</label>
+          <select id="themeSelector">
+            <option value="theme-blue">Blue</option>
+            <option value="theme-red">Red</option>
+            <option value="theme-dark">Dark</option>
+            <option value="theme-green">Green</option>
+            <option value="theme-brown">Brown</option>
+            <option value="theme-yellow">Yellow</option>
+            <option value="theme-white">White</option>
+            
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Charts</h3>
+    <div class="charts-row">
+      <canvas id="pieChart"></canvas>
+      <canvas id="barChart"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Previous Sessions</h3>
+    <table id="sessionsTable">
+      <thead><tr><th>Date</th><th>Subject</th><th>Duration</th><th>Topics</th></tr></thead>
+      <tbody id="sessionsBody"></tbody>
+    </table>
+  </div>
+
+  <!-- Subject modal -->
+  <div id="subjectModal" class="modal">
+    <div class="modal-content">
+      <h3>Enter subject to start</h3>
+      <input id="subjectInput" placeholder="e.g. Math, Physics">
+      <div style="text-align:right;margin-top:10px;">
+        <button id="subjectStartBtn">Start</button>
+      </div>
+    </div>
+  </div>
+{% endblock %}
