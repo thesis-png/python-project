@@ -1,2 +1,2 @@
 this is our first project 
-currently we are locally executing it
+now we are running it on a server with the help of render
